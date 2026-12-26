@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bright English Proficiency Test</title>
+<link rel="icon" href="logo.png">
+<style>
+:root{--bg:#f5f6f7;--card:#fff;--line:rgba(20,38,58,.12);--t1:#14263a;--t2:#4a5560;--t3:#6b7580;--ac:#1F5E9E;--ac-d:#184B7F;--ac-bg:#e6f0fa;--sun:#FAEF38;--bad:#a3372f;--bad-bg:#f7e9e7;--fl:#8a5a00;--fl-bg:#fbf1d9;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--t1);font:400 16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+h1{font-size:24px;font-weight:500;line-height:1.3;margin:0 0 8px;text-wrap:balance}
+h2{font-size:15px;font-weight:500;margin:0 0 8px}
+p{margin:0 0 12px}
+.muted{color:var(--t2);font-size:14px}
+.top{background:var(--card);border-bottom:1px solid var(--line);position:relative}
+.top::after{content:"";position:absolute;left:0;bottom:-1px;width:96px;height:3px;background:var(--sun)}
+.top .in{max-width:1200px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:16px}
+.top img{width:40px;height:40px;display:block}
+.top .nm{font-weight:500;line-height:1.3}
+.top .nm small{display:block;font-weight:400;color:var(--t2);font-size:13px}
+.top .sp{flex:1}
+.timer{font-variant-numeric:tabular-nums;font-weight:500;border:1px solid var(--line);border-radius:8px;padding:4px 12px;font-size:18px}
+.timer.low{color:var(--bad);border-color:var(--bad)}
+.wrap{max-width:1200px;margin:0 auto;padding:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px}
+.btn{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--t1);border-radius:8px;padding:8px 16px;min-height:40px;transition:background-color .15s,border-color .15s}
+.btn:hover:not(:disabled){background:var(--bg);border-color:rgba(20,38,58,.25)}
+.btn.primary{background:var(--ac);border-color:var(--ac);color:#fff}
+.btn.primary:hover:not(:disabled){background:var(--ac-d);border-color:var(--ac-d)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.wide{width:100%}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.center{max-width:460px;margin:48px auto}
+.facts{margin:0 0 24px;padding-left:20px;color:var(--t2);font-size:15px}
+.facts li{margin-bottom:4px}
+.field{display:block;margin:0 0 4px;font-weight:500}
+input[type=text]{font:inherit;width:100%;min-height:40px;padding:8px 12px;border:1px solid rgba(20,38,58,.25);border-radius:8px;background:#fff;color:var(--t1);margin-bottom:12px}
+.err{color:var(--bad);font-size:14px;min-height:24px;margin:4px 0 8px}
+.badge{display:flex;align-items:center;gap:12px;margin-top:24px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--t2)}
+.badge img{width:48px;height:48px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}
+.qhead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px;gap:12px}
+.qhead .sec{font-weight:500}
+.audio{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid var(--line)}
+.passage{padding:16px;background:var(--bg);border-radius:8px;margin-bottom:16px;white-space:pre-line}
+.q{font-size:18px;font-weight:500;line-height:1.5;margin:0 0 16px}
+.opts{display:flex;flex-direction:column;gap:8px;margin-bottom:24px}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:12px 16px;border:1px solid var(--line);border-radius:8px;cursor:pointer;transition:background-color .15s,border-color .15s}
+.opt:hover{background:var(--bg)}
+.opt:has(input:checked){background:var(--ac-bg);border-color:var(--ac)}
+.opt:has(input:focus-visible){outline:2px solid var(--ac);outline-offset:2px}
+.opt input{margin:4px 0 0;accent-color:var(--ac)}
+.opt b{font-weight:500;min-width:16px}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.side{position:sticky;top:16px;display:flex;flex-direction:column;gap:16px}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tab{font-size:14px;padding:8px;border-radius:8px;border:1px solid var(--line);color:var(--t2);text-align:center}
+.tab.cur{border-color:var(--ac);background:var(--ac-bg);color:var(--ac-d);font-weight:500}
+.tab.lock{opacity:.55}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-height:360px;overflow:auto;padding:2px}
+.dot{font:inherit;font-size:14px;height:40px;border-radius:8px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-variant-numeric:tabular-nums;color:var(--t2);position:relative}
+.dot:disabled{cursor:not-allowed;opacity:.6}
+.dot.done{background:var(--ac-bg);border-color:transparent;color:var(--ac-d)}
+.dot.flag{background:var(--fl-bg);border-color:transparent;color:var(--fl)}
+.dot.cur{border:2px solid var(--ac);color:var(--t1);font-weight:500}
+.dot.flag::after{content:"";position:absolute;top:4px;right:4px;width:6px;height:6px;border-radius:50%;background:var(--fl)}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;margin-top:12px;font-size:12px;color:var(--t2)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;border:1px solid var(--line);vertical-align:-2px;margin-right:6px;background:var(--card)}
+.legend i.a{background:var(--ac-bg);border-color:transparent}
+.legend i.f{background:var(--fl-bg);border-color:transparent}
+.legend i.c{border:2px solid var(--ac)}
+.warn{background:var(--bad-bg);color:var(--bad);border-radius:8px;padding:8px 12px;margin-bottom:16px;font-size:14px}
+.score{text-align:center;max-width:640px;margin:32px auto}
+.big{font-size:64px;line-height:1.1;font-weight:500;color:var(--ac);font-variant-numeric:tabular-nums}
+.big small{font-size:20px;color:var(--t3);font-weight:400}
+.rows{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0 16px;text-align:left}
+.row{border:1px solid var(--line);border-radius:8px;padding:16px}
+.row .n{font-size:32px;font-weight:500;font-variant-numeric:tabular-nums}
+.overlay{position:fixed;inset:0;background:rgba(20,38,58,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:10}
+.overlay .card{max-width:420px;width:100%}
+.bar{height:8px;border-radius:4px;background:var(--ac-bg);overflow:hidden;margin:12px 0}
+.bar i{display:block;height:100%;background:var(--ac);width:0}
+@media (max-width:900px){.layout{grid-template-columns:1fr}.side{position:static;order:-1}.wrap{padding:16px}}
+@media (max-width:480px){.rows{grid-template-columns:1fr}.big{font-size:48px}.card{padding:16px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <img src="logo.png" alt="Bright English School logo">
+  <div class="nm">Bright English Proficiency Test<small>TOEIC-style</small></div>
+  <div class="sp"></div>
+  <div id="tslot"></div>
+</div></header>
+<div class="wrap"><div id="app"></div></div>
+<div id="ov"></div>
+<script src="config.js"></script>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script>
+const CFG = window.BES;
+const app = document.getElementById('app'), tslot = document.getElementById('tslot'), ov = document.getElementById('ov');
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = t => { const h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), s = t % 60;
+  return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(s).padStart(2, '0'); };
+const LET = 'ABCD';
+const ERR = {
+  NOT_REGISTERED: 'This Gmail address is not on the participant list. Please contact the administrator.',
+  NOT_SIGNED_IN: 'Your sign-in expired. Please sign in again.',
+  FILL_ALL_FIELDS: 'Please fill in your name, student ID (NIM) and school.',
+  CLOSED: 'The test is closed. Please contact the administrator.',
+  BAD_SETTINGS: 'The test is not set up correctly. Please contact the administrator.',
+  ALREADY_SUBMITTED: 'Your answers were already submitted.',
+  TIME_UP: 'Time is up.',
+  NETWORK: 'Cannot reach the server. Please check your internet connection.'
+};
+const errText = e => ERR[e] || (/^MISSING_SHEET/.test(e) ? ERR.BAD_SETTINGS : 'Something went wrong (' + e + '). Please try again or contact the administrator.');
+
+let S = { phase: 'signin', token: '', email: '', name: '', nim: '', school: '', qs: [], ans: {},
+  meta: { played: [], flags: [], reading: false }, i: 0, deadline: 0, viol: 0, dirty: false,
+  audio: null, busy: false, audioErr: false, note: '', armed: false, fsOn: false, fsOut: false,
+  pending: null, blobs: {}, result: null, ended: false };
+let tickT = null, saveT = null, waitT = null;
+
+// ---------- network ----------
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+async function call(action, payload, tries = 4) {
+  let last = 'NETWORK';
+  for (let k = 0; k < tries; k++) {
+    try {
+      // text/plain avoids a CORS preflight, which Apps Script does not answer.
+      const r = await fetch(CFG.API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(Object.assign({ action, idToken: S.token }, payload)) });
+      const j = await r.json();
+      if (j.ok) return j;
+      last = j.error || 'UNKNOWN';
+      if (last !== 'BUSY') throw new Error(last);
+    } catch (e) {
+      if (e.message && e.message !== 'Failed to fetch' && !/NetworkError|Load failed|JSON/.test(e.message)) throw e;
+      last = 'NETWORK';
+    }
+    await sleep(1500 * Math.pow(2, k) + Math.random() * 800);
+  }
+  throw new Error(last);
+}
+
+// ---------- sign-in ----------
+function decode(tok) { try { return JSON.parse(atob(tok.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))); } catch (e) { return {}; } }
+function initGoogle(cb) {
+  if (!window.google || !google.accounts) { setTimeout(() => initGoogle(cb), 200); return; }
+  google.accounts.id.initialize({ client_id: CFG.CLIENT_ID, callback: onCred, auto_select: false });
+  cb();
+}
+function drawButton(id) {
+  const el = document.getElementById(id);
+  if (el) google.accounts.id.renderButton(el, { theme: 'outline', size: 'large', text: 'signin_with', width: 300 });
+}
+function onCred(resp) {
+  S.token = resp.credential; S.email = String(decode(resp.credential).email || '').toLowerCase();
+  if (S.pending) { const f = S.pending; S.pending = null; ov.innerHTML = ''; f(); return; }
+  if (S.phase === 'signin') { S.phase = 'profile'; render(); }
+}
+function needSignIn(retry) {
+  S.pending = retry;
+  ov.innerHTML = `<div class="overlay"><div class="card"><h1>Sign in again</h1>
+    <p class="muted">Your Google sign-in expired. Your answers are safe on this page. Sign in with the same Gmail address to continue.</p>
+    <div id="gbtn2"></div></div></div>`;
+  initGoogle(() => drawButton('gbtn2'));
+}
+
+// ---------- screens ----------
+function signin() {
+  app.innerHTML = `<div class="card center"><h1>Sign in to start</h1>
+    <p class="muted">Use the Gmail address your administrator registered for you.</p>
+    <div id="gbtn"></div>
+    <ul class="facts" style="margin-top:24px">
+      <li>Listening first, then Reading</li>
+      <li>Each audio plays only once</li>
+      <li>After you leave Listening, you cannot return to it</li>
+      <li>Leaving this tab or full screen is recorded</li>
+      <li>Answers are submitted automatically when time runs out</li>
+    </ul>
+    <div class="badge"><img src="cambridge.png" alt="We prepare for Cambridge English Qualifications"><span>Bright English School prepares learners for Cambridge English Qualifications.</span></div></div>`;
+  initGoogle(() => drawButton('gbtn'));
+}
+function profile() {
+  const sv = JSON.parse(localStorage.getItem('bes_profile') || '{}');
+  app.innerHTML = `<div class="card center"><h1>Your details</h1>
+    <p class="muted">Signed in as ${esc(S.email)}</p>
+    <label class="field" for="nm">Full name</label><input type="text" id="nm" autocomplete="off" value="${esc(S.name || sv.name || '')}">
+    <label class="field" for="nim">Student ID (NIM)</label><input type="text" id="nim" autocomplete="off" value="${esc(S.nim || sv.nim || '')}">
+    <label class="field" for="sc">School</label><input type="text" id="sc" autocomplete="off" value="${esc(S.school || sv.school || '')}">
+    <p class="err" id="err" role="alert"></p>
+    <button class="btn primary wide" id="go">Start test</button></div>`;
+  $('#go').onclick = startTest;
+}
+function waiting(msg) {
+  app.innerHTML = `<div class="card center"><h1>Please wait</h1><p>${esc(msg)}</p>
+    <p class="muted">This page checks again automatically. Do not close it.</p></div>`;
+}
+function loading(done, total) {
+  app.innerHTML = `<div class="card center"><h1>Preparing your test</h1>
+    <p class="muted">Loading audio ${done} of ${total}. The timer is already running.</p>
+    <div class="bar"><i style="width:${total ? Math.round(done / total * 100) : 100}%"></i></div></div>`;
+}
+
+const cur = () => S.qs[S.i];
+const idxOf = sec => S.qs.map((q, i) => i).filter(i => S.qs[i].section === sec);
+const played = g => S.meta.played.includes(g);
+
+function exam() {
+  const q = cur(), sec = q.section, idx = idxOf(sec), pos = idx.indexOf(S.i), last = pos === idx.length - 1;
+  let h = `<div class="layout"><main><div class="card"><div class="qhead"><div><span class="sec">${sec === 'L' ? 'Listening' : 'Reading'}</span>
+    <span class="muted">Question ${pos + 1} of ${idx.length}</span></div>
+    <button class="btn" id="flag" aria-pressed="${S.meta.flags.includes(q.id)}">${S.meta.flags.includes(q.id) ? 'Remove flag' : 'Flag for review'}</button></div>`;
+  if (S.note) h += `<div class="warn" role="status">${esc(S.note)}</div>`;
+  if (sec === 'L') {
+    const pl = played(q.group);
+    h += `<div class="audio"><button class="btn primary" id="play" ${pl || S.busy || !q.audio ? 'disabled' : ''}>${pl && !S.busy ? 'Audio played' : S.busy ? 'Playing\u2026' : 'Play audio'}</button>
+      <span class="muted">${S.audioErr ? 'The audio could not load. Check your connection and press Play again.' : 'The audio plays only once. You cannot change questions while it plays.'}</span></div>`;
+  }
+  if (q.passage) h += `<div class="passage">${esc(q.passage)}</div>`;
+  h += `<p class="q">${q.question ? esc(q.question) : 'Listen to the question, then choose the best response.'}</p>`;
+  h += `<div class="opts" role="radiogroup">${q.options.map((t, k) => `<label class="opt"><input type="radio" name="opt" value="${k}" ${S.ans[q.id] === k ? 'checked' : ''}><span><b>${LET[k]}</b> ${esc(t)}</span></label>`).join('')}</div>`;
+  h += `<div class="nav"><button class="btn" id="prev" ${pos === 0 || S.busy ? 'disabled' : ''}>Previous</button>${!last ? `<button class="btn primary" id="next" ${S.busy ? 'disabled' : ''}>Next</button>` : '<span></span>'}</div></div></main>`;
+  // side panel
+  const un = idx.filter(i => S.ans[S.qs[i].id] === undefined).length;
+  h += `<aside class="side"><div class="pcard"><h2>Section</h2><div class="tabs"><div class="tab${sec === 'L' ? ' cur' : ' lock'}">Listening</div><div class="tab${sec === 'R' ? ' cur' : ''}">Reading</div></div>
+    ${sec === 'R' && idxOf('L').length ? '<p class="muted" style="margin:8px 0 0">Listening is closed.</p>' : ''}</div>
+    <div class="pcard"><h2>Questions</h2><div class="grid">${idx.map((i, n) => {
+      const id = S.qs[i].id, c = (i === S.i ? ' cur' : '') + (S.meta.flags.includes(id) ? ' flag' : S.ans[id] !== undefined ? ' done' : '');
+      return `<button class="dot${c}" data-i="${i}" ${S.busy ? 'disabled' : ''} aria-label="Question ${n + 1}${S.ans[id] !== undefined ? ', answered' : ', not answered'}">${n + 1}</button>`; }).join('')}</div>
+    <div class="legend"><span><i class="a"></i>Answered</span><span><i></i>Not answered</span><span><i class="f"></i>Flagged</span><span><i class="c"></i>Current</span></div></div>
+    <button class="btn primary wide" id="end" ${S.busy ? 'disabled' : ''}>${S.armed ? 'Click again to confirm' : sec === 'L' && idxOf('R').length ? 'Finish Listening' : 'Submit test'}</button>
+    ${S.armed ? `<p class="muted" style="margin:0">${un} not answered. ${sec === 'L' && idxOf('R').length ? 'You cannot return to Listening.' : 'Your answers will be final.'}</p>` : ''}</aside></div>`;
+  app.innerHTML = h;
+  tslot.innerHTML = `<div class="timer" id="timer" role="timer"></div>`; tick();
+  document.querySelectorAll('.dot').forEach(b => b.onclick = () => go(+b.dataset.i));
+  document.querySelectorAll('input[name=opt]').forEach(r => r.onchange = () => { S.ans[q.id] = +r.value; S.armed = false; S.dirty = true; render(); const c = $('input[name=opt]:checked'); if (c) c.focus(); });
+  $('#flag').onclick = () => { const f = S.meta.flags, k = f.indexOf(q.id); k < 0 ? f.push(q.id) : f.splice(k, 1); S.dirty = true; render(); };
+  $('#prev').onclick = () => go(S.i - 1);
+  if ($('#next')) $('#next').onclick = () => go(S.i + 1);
+  if ($('#play')) $('#play').onclick = play;
+  $('#end').onclick = endClick;
+}
+function result() {
+  const r = S.result;
+  tslot.innerHTML = '';
+  app.innerHTML = `<div class="card score"><p class="muted" style="margin:0 0 8px">${esc(S.name)} \u00b7 ${esc(S.email)}</p>
+    <div class="big">${r.total} <small>/ 990</small></div><p class="muted">Estimated score. Your answers have been submitted.</p>
+    <div class="rows"><div class="row"><div class="muted">Listening</div><div class="n">${r.scoreL} <small class="muted">/ 495</small></div></div>
+    <div class="row"><div class="muted">Reading</div><div class="n">${r.scoreR} <small class="muted">/ 495</small></div></div></div>
+    <p class="muted">You can close this page.</p></div>`;
+}
+function render() {
+  if (S.phase === 'signin') signin();
+  else if (S.phase === 'profile') profile();
+  else if (S.phase === 'exam') { exam(); fsOverlay(); }
+  else if (S.phase === 'done') result();
+}
+function fsOverlay() {
+  if (S.fsOut && S.phase === 'exam' && !ov.querySelector('#fsb') && !S.pending)
+    ov.innerHTML = `<div class="overlay"><div class="card"><h1>Return to full screen</h1><p class="muted">Leaving full screen is recorded. Please return to continue the test.</p><button class="btn primary wide" id="fsb">Return to full screen</button></div></div>`,
+    $('#fsb').onclick = () => { document.documentElement.requestFullscreen().catch(() => {}); S.fsOut = false; ov.innerHTML = ''; };
+}
+
+// ---------- flow ----------
+async function startTest() {
+  const name = $('#nm').value.trim(), nim = $('#nim').value.trim(), school = $('#sc').value.trim();
+  if (!name || !nim || !school) { $('#err').textContent = ERR.FILL_ALL_FIELDS; return; }
+  S.name = name; S.nim = nim; S.school = school;
+  localStorage.setItem('bes_profile', JSON.stringify({ name, nim, school }));
+  try { if (document.fullscreenEnabled) await document.documentElement.requestFullscreen(); } catch (e) {}
+  $('#go').disabled = true; $('#err').textContent = 'Starting\u2026';
+  await tryStart();
+}
+async function tryStart() {
+  clearTimeout(waitT);
+  let r;
+  try { r = await call('start', { name: S.name, nim: S.nim, school: S.school }); }
+  catch (e) {
+    const c = e.message;
+    if (c === 'NOT_SIGNED_IN') { needSignIn(tryStart); return; }
+    if (c === 'NOT_OPEN_YET') { waiting('The test has not opened yet.'); waitT = setTimeout(tryStart, 15000 + Math.random() * 5000); return; }
+    profile(); $('#err').textContent = errText(c); return;
+  }
+  if (r.state === 'done') { S.result = r.result; S.phase = 'done'; render(); return; }
+  S.qs = r.questions; S.name = r.name || S.name;
+  const a = r.answers || {}; S.meta = Object.assign({ played: [], flags: [], reading: false }, a._meta || {}); delete a._meta; S.ans = a;
+  S.deadline = Date.now() + r.remainingSec * 1000;
+  const L = idxOf('L'), R = idxOf('R');
+  S.i = (S.meta.reading && R.length) ? R[0] : (L[0] ?? R[0] ?? 0);
+  await preload();
+  S.phase = 'exam'; render();
+  clearInterval(tickT); tickT = setInterval(tick, 1000);
+  clearInterval(saveT); saveT = setInterval(() => { if (S.dirty) save(); }, 60000);
+}
+async function preload() {
+  const files = [...new Set(S.qs.map(q => q.audio).filter(Boolean))];
+  let done = 0; loading(0, files.length);
+  const work = async f => {
+    try { const r = await fetch('audio/' + encodeURIComponent(f)); if (r.ok) S.blobs[f] = URL.createObjectURL(await r.blob()); } catch (e) {}
+    loading(++done, files.length);
+  };
+  const queue = files.slice();
+  await Promise.all([0, 1].map(async () => { while (queue.length) await work(queue.shift()); }));
+}
+function payload() { return { answers: Object.assign({}, S.ans, { _meta: S.meta }), violations: S.viol }; }
+async function save() {
+  if (S.phase !== 'exam') return;
+  S.dirty = false;
+  try { await call('save', payload(), 2); }
+  catch (e) { S.dirty = true; if (e.message === 'NOT_SIGNED_IN') needSignIn(save); }
+}
+function tick() {
+  const left = Math.max(0, Math.round((S.deadline - Date.now()) / 1000)), el = $('#timer');
+  if (el) { el.textContent = fmt(left); el.classList.toggle('low', left <= 60); }
+  if (left <= 0 && S.phase === 'exam' && !S.ended) submit();
+}
+function stopAudio() { if (S.audio) { S.audio.onended = S.audio.onerror = null; S.audio.pause(); S.audio = null; } S.busy = false; }
+function go(i) {
+  if (S.busy || i < 0 || i >= S.qs.length || S.qs[i].section !== cur().section) return;
+  S.i = i; S.armed = false; S.note = ''; render();
+}
+function play() {
+  const q = cur(), g = q.group;
+  if (played(g) || S.busy || !q.audio) return;
+  const fail = () => { stopAudio(); S.meta.played = S.meta.played.filter(x => x !== g); S.audioErr = true; render(); };
+  const a = new Audio(S.blobs[q.audio] || 'audio/' + encodeURIComponent(q.audio));
+  S.audio = a; S.busy = true; S.audioErr = false; S.meta.played.push(g); S.dirty = true;
+  a.onended = () => { stopAudio(); render(); save(); };
+  a.onerror = fail;
+  render(); save(); // record "played" at once so a refresh cannot replay it
+  a.play().catch(fail);
+}
+function endClick() {
+  if (!S.armed) { S.armed = true; render(); return; }
+  S.armed = false;
+  if (cur().section === 'L' && idxOf('R').length) { S.meta.reading = true; S.i = idxOf('R')[0]; S.dirty = true; render(); save(); }
+  else submit();
+}
+async function submit() {
+  if (S.ended) return; S.ended = true;
+  stopAudio(); clearInterval(tickT); clearInterval(saveT);
+  app.innerHTML = `<div class="card center"><h1>Submitting</h1><p class="muted">Please do not close this page.</p></div>`; tslot.innerHTML = '';
+  const run = async () => {
+    try { const r = await call('submit', payload(), 5); S.result = r.result; S.phase = 'done'; try { document.exitFullscreen && document.fullscreenElement && document.exitFullscreen(); } catch (e) {} render(); }
+    catch (e) {
+      if (e.message === 'NOT_SIGNED_IN') { needSignIn(run); return; }
+      app.innerHTML = `<div class="card center"><h1>Could not submit</h1><p class="err">${esc(errText(e.message))}</p><button class="btn primary wide" id="retry">Try again</button></div>`;
+      $('#retry').onclick = run;
+    }
+  };
+  await run();
+}
+
+// ---------- anti-cheat log ----------
+document.addEventListener('visibilitychange', () => {
+  if (S.phase !== 'exam') return;
+  if (document.hidden) { S.viol++; S.dirty = true; }
+  else { S.note = 'You left the test page (' + S.viol + ' time' + (S.viol > 1 ? 's' : '') + '). This was recorded.'; render(); save(); }
+});
+document.addEventListener('fullscreenchange', () => {
+  if (document.fullscreenElement) { S.fsOn = true; return; }
+  if (S.fsOn && S.phase === 'exam') { S.viol++; S.dirty = true; S.fsOut = true; render(); save(); }
+});
+window.addEventListener('beforeunload', e => { if (S.phase === 'exam') { e.preventDefault(); e.returnValue = ''; } });
+
+render();
+</script>
+</body>
+</html>
